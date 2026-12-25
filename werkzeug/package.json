@@ -1,0 +1,11 @@
+{
+  "name": "karte-bauen",
+  "private": true,
+  "scripts": { "karte": "node karte-bauen.cjs" },
+  "dependencies": {
+    "topojson-client": "3.1.0",
+    "topojson-simplify": "3.0.3",
+    "world-atlas": "2.0.2",
+    "world-countries": "5.1.0"
+  }
+}
