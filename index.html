@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Weihnachtsmann live</title>
+<meta name="claude:search" content="Live-Dashboard des Weihnachtsmanns auf einer verschneiten Weltkarte: ein Santa-Tracker mit Zentrale am Nordpol, Elfen, Rentieren und Schlittenkamera. Man klickt Länder an und sieht die voraussichtliche Ankunft, spult die Reise vor, füttert Rentiere und sucht zwölf versteckte Figuren. Gezeichnet in Petrol, Schneeweiß und Weihnachtsrot.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Grandstander:wght@600;800&display=swap">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>Weihnachtsmann live</h1>
+    <p class="uhr"><span id="uhrText">Abflug in</span> <b id="uhr">–</b></p>
+    <div class="knoepfe">
+      <button id="musik" aria-pressed="false">Musik an</button>
+      <button id="sturm" aria-pressed="false">Schneesturm</button>
+    </div>
+  </header>
+
+  <main id="karte">
+    <canvas id="welt" role="img" aria-label="Weltkarte mit dem Weihnachtsmann. Länder lassen sich auch über die Auswahlliste „Dein Land“ öffnen."></canvas>
+    <div class="zoom">
+      <button id="plus" aria-label="Vergrößern">+</button>
+      <button id="minus" aria-label="Verkleinern">−</button>
+    </div>
+    <div class="ziele">
+      <button id="folgen" aria-pressed="false">Weihnachtsmann folgen</button>
+      <button id="pol">Zur Zentrale</button>
+      <button id="ganz">Ganze Welt</button>
+    </div>
+    <div id="blase" role="status" hidden></div>
+    <section id="anhaenger" aria-live="polite" hidden></section>
+  </main>
+
+  <div class="zeit">
+    <button id="live" aria-pressed="true">Live</button>
+    <button id="spielen" aria-pressed="false">Reise vorspulen</button>
+    <label for="regler" class="sr">Zeitpunkt der Reise</label>
+    <input type="range" id="regler" min="-930" max="790" step="1">
+    <output id="zeitText" for="regler"></output>
+  </div>
+
+  <aside>
+    <section class="jetzt">
+      <canvas id="kamera" role="img" aria-label="Schlittenkamera"></canvas>
+      <h2 id="tun">Der Weihnachtsmann macht sich bereit</h2>
+      <p id="wo"></p>
+    </section>
+
+    <section class="meins">
+      <label for="land">Dein Land</label>
+      <select id="land"></select>
+      <p class="gross" id="meinZeit">–</p>
+      <p id="meinText"></p>
+    </section>
+
+    <section>
+      <h3 id="standTitel">Vorbereitungen</h3>
+      <div id="stand"></div>
+    </section>
+
+    <section>
+      <h3>Nächste Landungen</h3>
+      <ol id="tafel"></ol>
+    </section>
+
+    <section>
+      <h3>Rentierstall</h3>
+      <p>Tippe ein Rentier an und gib ihm eine Möhre.</p>
+      <div id="stall"></div>
+    </section>
+
+    <section>
+      <h3>Elfenfunk</h3>
+      <ul id="funk" aria-live="off"></ul>
+    </section>
+
+    <section>
+      <h3>Brav-O-Meter</h3>
+      <form id="brav">
+        <label for="bravName">Wen soll der Elf prüfen?</label>
+        <div class="reihe"><input id="bravName" maxlength="24" autocomplete="off" placeholder="Vorname"><button>Prüfen</button></div>
+      </form>
+      <div class="balken"><i id="bravBalken"></i></div>
+      <p id="bravText">Der Prüfelf spitzt schon den Bleistift.</p>
+    </section>
+
+    <section>
+      <h3>Suchspiel: <span id="gefunden">0</span> von 12 entdeckt</h3>
+      <p>Auf der Karte haben sich zwölf Gestalten versteckt. Zoome hinein und tippe sie an.</p>
+      <div id="album"></div>
+    </section>
+    <p class="klein">Alle Zeiten sind Schätzungen der Flugleitung. Im deutschsprachigen Raum, in Skandinavien, im Baltikum und in Teilen Mitteleuropas kommt der Schlitten schon zur Bescherung am Heiligabend. Geschenkzahlen und Elfenfunk sind erfunden, Bräuche und Zeitzonen echt. Kartendaten: Natural Earth.</p>
+  </aside>
+</div>
+<script src="karte.js"></script>
+<script src="figuren.js"></script>
+<script src="texte.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
